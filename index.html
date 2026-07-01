@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GATE Console</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">⌂</span>
+      <span class="brand-text">GATE<span class="accent">CONSOLE</span></span>
+    </div>
+    <div class="topbar-clock" id="clockDate">—</div>
+  </header>
+
+  <main class="grid">
+
+    <!-- Remaining Days / Target / Rank / Goal -->
+    <section class="card card-target">
+      <h2 class="card-title">Remaining Days</h2>
+
+      <div class="days-display">
+        <span class="days-num" id="daysNum">—</span>
+        <span class="days-label">days left</span>
+      </div>
+      <div class="field-row">
+        <label for="examDate">Exam date</label>
+        <input type="date" id="examDate">
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field-row">
+        <label for="targetScore">Target score</label>
+        <input type="text" id="targetScore" placeholder="e.g. 55 / 100">
+      </div>
+      <div class="field-row">
+        <label for="targetRank">Rank</label>
+        <input type="text" id="targetRank" placeholder="e.g. AIR &lt; 1200">
+      </div>
+      <div class="field-row stacked">
+        <label for="goalQuote">Goal / quote</label>
+        <textarea id="goalQuote" rows="2" placeholder="The line that keeps you going at 5 AM."></textarea>
+      </div>
+    </section>
+
+    <!-- Daily Task Assign -->
+    <section class="card card-daily">
+      <h2 class="card-title">Daily Task Assign</h2>
+      <form id="dailyForm" class="add-row">
+        <input type="text" id="dailyInput" placeholder="Add a task for today…" autocomplete="off">
+        <button type="submit" class="btn-add">+</button>
+      </form>
+      <ul class="task-list" id="dailyList"></ul>
+      <div class="card-footer">
+        <span id="dailyProgress">0 / 0 done</span>
+        <button class="btn-text" id="clearDaily">clear done</button>
+      </div>
+    </section>
+
+    <!-- Weekly Mon-Fri -->
+    <section class="card card-weekly">
+      <h2 class="card-title">Weekly Mon&ndash;Fri</h2>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <!-- Monthly Goal -->
+    <section class="card card-monthly">
+      <h2 class="card-title">Monthly Goal</h2>
+      <form id="monthlyForm" class="add-row">
+        <input type="text" id="monthlyInput" placeholder="Add a monthly goal…" autocomplete="off">
+        <button type="submit" class="btn-add">+</button>
+      </form>
+      <ul class="task-list" id="monthlyList"></ul>
+    </section>
+
+    <!-- Total Hours Studied -->
+    <section class="card card-stat">
+      <h2 class="card-title">Total No. of Hours Studied</h2>
+      <div class="stat-row">
+        <div class="stat-big" id="hoursTotal">0.0<span class="stat-unit">hrs</span></div>
+        <form id="hoursForm" class="stat-form">
+          <input type="number" id="hoursInput" placeholder="Log hours" step="0.25" min="0">
+          <button type="submit" class="btn-add">Log</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Total Questions Solved -->
+    <section class="card card-stat">
+      <h2 class="card-title">Total No. of Questions Solved</h2>
+      <div class="stat-row">
+        <div class="stat-big" id="questionsTotal">0<span class="stat-unit">qs</span></div>
+        <form id="questionsForm" class="stat-form">
+          <input type="number" id="questionsInput" placeholder="Log questions" step="1" min="0">
+          <button type="submit" class="btn-add">Log</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footbar">
+    <span>Saved locally in this browser &mdash; no account, no sync.</span>
+    <button class="btn-text danger" id="resetAll">reset all data</button>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
